@@ -12,8 +12,6 @@ defmodule RabbitMQMessageDeduplication.Common do
 
   """
 
-  require RabbitMQMessageDeduplication.Cache
-
   alias :mc, as: MC
   alias :rabbit_nodes, as: RabbitNodes
   alias :rabbit_feature_flags, as: RabbitFeatureFlags

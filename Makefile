@@ -1,6 +1,6 @@
 PROJECT = rabbitmq_message_deduplication
 
-RABBITMQ_VERSION ?= v4.3.x
+RABBITMQ_VERSION ?= v4.4.x
 current_rmq_ref = $(RABBITMQ_VERSION)
 
 # The Application needs to depend on `rabbit` in order to be detected as a plugin.

@@ -25,8 +25,6 @@ defmodule RabbitMQMessageDeduplication.Exchange do
   import Record, only: [defrecord: 2, extract: 2]
 
   require Logger
-  require RabbitMQMessageDeduplication.Cache
-  require RabbitMQMessageDeduplication.Common
 
   alias :rabbit_misc, as: RabbitMisc
   alias :rabbit_policy, as: RabbitPolicy

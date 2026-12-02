@@ -25,8 +25,6 @@ defmodule RabbitMQMessageDeduplication.Queue do
   import Record, only: [defrecord: 2]
 
   require Logger
-  require RabbitMQMessageDeduplication.Cache
-  require RabbitMQMessageDeduplication.Common
 
   alias :mc, as: MC
   alias :amqqueue, as: AMQQueue

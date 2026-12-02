@@ -26,8 +26,10 @@ defmodule RabbitMQ.MessageDeduplicationPlugin.MixProject do
         cache_wait_time: Timer.seconds(30),
         cache_maintenance_period: Timer.seconds(3)
       ],
+      # Since RabbitMQ 4.4 these are semver ranges and `X.Y.Z` only matches
+      # that exact version. Older brokers accept any `X.Y.*` >= `X.Y.Z`.
       broker_version_requirements: if Mix.env == :prod do
-        ["3.13.0", "4.0.0", "4.1.0", "4.2.0", "4.3.0"]
+        ["3.13.0", "4.0.0", "4.1.0", "4.2.0", "4.3.0", "4.4.x"]
       else
         []
       end

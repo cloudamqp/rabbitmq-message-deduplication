@@ -28,6 +28,11 @@ defmodule RabbitMQMessageDeduplication.CacheManager.Test do
     start_supervised!(%{id: :cache_manager,
                         start: {CacheManager, :start_link, [true]}})
 
+    # The Cache Manager stops Mnesia asynchronously on termination.
+    # Since Erlang/OTP 29, starting Mnesia while it is stopping returns
+    # without waiting for the stop, so the next test would find it stopped.
+    on_exit(&await_mnesia_stopped/0)
+
     %{}
   end
 
@@ -70,5 +75,14 @@ defmodule RabbitMQMessageDeduplication.CacheManager.Test do
   end
 
   def caches(), do: :message_deduplication_caches
+
+  defp await_mnesia_stopped() do
+    case Mnesia.system_info(:is_running) do
+      :no -> :ok
+      _ ->
+        Timer.sleep(10)
+        await_mnesia_stopped()
+    end
+  end
   def cluster_nodes_stub(), do: []
 end

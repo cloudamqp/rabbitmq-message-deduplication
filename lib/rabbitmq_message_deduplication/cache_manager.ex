@@ -13,7 +13,6 @@ defmodule RabbitMQMessageDeduplication.CacheManager do
   use GenServer
 
   require Logger
-  require RabbitMQMessageDeduplication.Cache
 
   alias :os, as: OS
   alias :erpc, as: ERPC

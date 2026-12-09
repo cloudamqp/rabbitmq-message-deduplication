@@ -14,7 +14,8 @@ jobs:
           - { RMQREF: "v4.1.x", ERLVER: "27", ELXVER: "1.18" }
           - { RMQREF: "v4.2.x", ERLVER: "27", ELXVER: "1.18" }
           - { RMQREF: "v4.3.x", ERLVER: "27", ELXVER: "1.18" }
-          - { RMQREF: "main", ERLVER: "27", ELXVER: "1.18" }
+          - { RMQREF: "v4.4.x", ERLVER: "29", ELXVER: "1.20" }
+          - { RMQREF: "main", ERLVER: "29", ELXVER: "1.20" }
     name: "Broker: ${{ matrix.PLATFORM.RMQREF }} - Erlang: ${{ matrix.PLATFORM.ERLVER }} - Elixir: ${{ matrix.PLATFORM.ELXVER }}"
     steps:
       - name: Checkout RabbitMQ Server

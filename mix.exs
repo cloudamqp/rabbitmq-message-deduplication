@@ -6,7 +6,7 @@ defmodule RabbitMQ.MessageDeduplicationPlugin.MixProject do
   def project() do
     [
       app: :rabbitmq_message_deduplication,
-      version: "0.8.0-cloudamqp.1",
+      version: "0.8.0-cloudamqp.2",
       build_embedded: Mix.env == :prod,
       start_permanent: Mix.env == :prod,
       deps: deps(),
